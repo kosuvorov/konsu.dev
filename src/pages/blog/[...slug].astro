@@ -23,6 +23,8 @@ const fmtShort = (d: Date) =>
 
 const tldr = post.data.tldr ?? post.data.description;
 const faq = post.data.faq ?? [];
+const video = post.data.video;
+const thumbnail = video && `https://i.ytimg.com/vi/${video.id}/maxresdefault.jpg`;
 
 const schema: object[] = [
   {
@@ -40,6 +42,19 @@ const schema: object[] = [
   },
 ];
 
+if (video) {
+  schema.push({
+    '@context': 'https://schema.org',
+    '@type': 'VideoObject',
+    name: video.title,
+    description: post.data.description,
+    thumbnailUrl: thumbnail,
+    uploadDate: video.uploadDate,
+    duration: video.duration,
+    embedUrl: `https://www.youtube-nocookie.com/embed/${video.id}`,
+  });
+}
+
 if (faq.length > 0) {
   schema.push({
     '@context': 'https://schema.org',
@@ -53,7 +68,7 @@ if (faq.length > 0) {
 }
 ---
 
-<Base title={`${post.data.title} - Konstantin Suvorov`} description={post.data.description} windowTitle="Blog" type="article" noPad>
+<Base title={`${post.data.title} - Konstantin Suvorov`} description={post.data.description} windowTitle="Blog" type="article" image={thumbnail} noPad>
   <script type="application/ld+json" set:html={JSON.stringify(schema)} slot="head" />
   <div class="notes">
     <aside class="notes-sidebar notes-sidebar-collapse">

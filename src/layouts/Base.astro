@@ -7,9 +7,10 @@ interface Props {
   windowTitle?: string;
   type?: string;
   noPad?: boolean;
+  image?: string;
 }
 
-const { title, description, windowTitle, type = 'website', noPad = false } = Astro.props;
+const { title, description, windowTitle, type = 'website', noPad = false, image = 'https://konsu.dev/clouds-day.jpg' } = Astro.props;
 const canonical = new URL(Astro.url.pathname, Astro.site);
 const hasWindow = Boolean(windowTitle);
 const path = Astro.url.pathname;
@@ -59,7 +60,7 @@ const contactLinks = [
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
     <meta property="og:site_name" content="Konstantin Suvorov" />
-    <meta property="og:image" content="https://konsu.dev/clouds-day.jpg" />
+    <meta property="og:image" content={image} />
     <meta name="twitter:card" content="summary_large_image" />
     <!-- Umami Analytics -->
     <script defer src="https://stats.konsu.dev/p.js" data-website-id="22e45a1a-843e-4210-86f2-3c9da9cec4f4"></script>

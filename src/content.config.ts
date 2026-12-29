@@ -10,6 +10,7 @@ const blog = defineCollection({
     updated: z.coerce.date().optional(),
     tldr: z.string().optional(),
     faq: z.array(z.object({ q: z.string(), a: z.string() })).optional(),
+    video: z.object({ id: z.string(), title: z.string(), uploadDate: z.string(), duration: z.string() }).optional(),
     draft: z.boolean().default(false),
   }),
 });
